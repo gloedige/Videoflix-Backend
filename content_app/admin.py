@@ -28,7 +28,13 @@ class VideoAdmin(admin.ModelAdmin):
     readonly_fields = ('processing_status', 'processing_error', 'created_at', 'updated_at')
     fieldsets = (
         (None, {
-            'fields': ('title', 'description', 'category', 'file', 'thumbnail')
+            'fields': (
+                'title', 
+                'description', 
+                'category', 
+                'file', 
+                'thumbnail'
+                )
         }),
         ('Processing', {
             'fields': ('processing_status', 'processing_error')
