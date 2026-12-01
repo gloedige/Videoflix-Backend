@@ -12,7 +12,15 @@ class Video(models.Model):
     processing_key = models.UUIDField(default=uuid.uuid4, editable=False)
     processing_error = models.TextField(blank=True, default='')
     hls_path = models.CharField(max_length=255, blank=True, default='')
-    category = models.CharField(max_length=100, blank=False)
+    category = models.CharField(max_length=100, blank=False, choices=[
+        ('movie', 'Movie'),
+        ('series', 'Series'),
+        ('documentary', 'Documentary'),
+        ('short', 'Short Film'),
+        ('music', 'Music Video'),
+        ('animation', 'Animation'),
+        ('other', 'Other'),
+    ])
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
